@@ -1,0 +1,116 @@
+:root {
+  --night: #1d2048;
+  --ink: #14142b;
+  --parchment: #f6e7bd;
+  --gold: #ffc857;
+  --grass: #3f7d4e;
+  --grass-dark: #2c5a3b;
+  --px: 4px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Jersey 10", ui-monospace, Menlo, monospace;
+  color: var(--ink);
+  background: var(--night);
+}
+
+/* square stars */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='280' fill='%23f6e7bd'%3E%3Cpath d='M20 32h4v4h-4zM148 12h4v4h-4zM260 76h4v4h-4zM72 148h4v4h-4zM300 208h4v4h-4zM196 244h4v4h-4z'/%3E%3Cpath fill='%237d80b0' d='M104 64h4v4h-4zM212 140h4v4h-4zM36 236h4v4h-4zM288 20h4v4h-4zM132 196h4v4h-4z'/%3E%3C/svg%3E");
+}
+
+header, main {
+  width: min(100% - 32px, 960px);
+  margin-inline: auto;
+}
+
+header { padding-top: 24px; }
+
+h1 img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+main {
+  flex: 1;
+  padding-block: 0 48px;
+}
+
+/* grass the castle stands on, spanning the content width */
+main::before {
+  content: "";
+  display: block;
+  height: 16px;
+  margin-bottom: 40px;
+  background:
+    linear-gradient(90deg, var(--grass) 50%, transparent 0) 0 0 / 16px 4px repeat-x,
+    linear-gradient(var(--grass) 0 0) 0 4px / 100% 4px no-repeat,
+    linear-gradient(var(--grass-dark) 0 0) 0 8px / 100% 8px no-repeat;
+}
+
+.cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px;
+}
+
+/* stepped pixel corners drawn with offset shadows */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  margin: var(--px);
+  padding: 24px 20px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  background: var(--parchment);
+  box-shadow:
+    0 calc(-1 * var(--px)) var(--ink),
+    0 var(--px) var(--ink),
+    calc(-1 * var(--px)) 0 var(--ink),
+    var(--px) 0 var(--ink),
+    inset 0 calc(-2 * var(--px)) #d9bf84;
+}
+
+.card img {
+  image-rendering: pixelated;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 1.375rem;
+  line-height: 1.2;
+  max-width: 28ch;
+}
+
+.card:hover, .card:focus-visible {
+  background: #fff4d1;
+  translate: 0 calc(-1 * var(--px));
+}
+
+.card:focus-visible {
+  outline: var(--px) solid var(--gold);
+  outline-offset: calc(2 * var(--px));
+}
