@@ -8,3 +8,5 @@ python3 tools/pixel-art.py              # redraw the banner and icons
 ```
 
 To add a site: draw an icon in `tools/pixel-art.py`, then copy a card `<li>` in `public/index.html`.
+
+Hosting is Cloudflare Workers static assets, configured in `wrangler.jsonc`.
